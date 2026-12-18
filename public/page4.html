@@ -17,7 +17,7 @@ lol why are you here
 // Bots are filtered out: automation flags, crawler user agents, and anything that never
 // keeps the tab visible for a few seconds or interacts with the page.
 (function () {
-  var ALIAS = ""; // FormSubmit alias; notifications stay off while this is empty
+  var ALIAS = "e355fe06ad7f94829728675ad46e47bb"; // FormSubmit alias; notifications stay off while this is empty
   var KEY = "v-pinged";
   if (!ALIAS) return;
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
@@ -35,6 +35,7 @@ lol why are you here
     fetch("https://formsubmit.co/ajax/" + ALIAS, {
       method: "POST",
       keepalive: true,
+      referrerPolicy: "origin",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
         _subject: "Someone is on " + location.host,
