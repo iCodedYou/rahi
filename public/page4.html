@@ -1,16 +1,57 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>For Princess Rahi</title>
-        <link rel="stylesheet" href="styles.css">
-        <link rel="stylesheet" href="animations.css">
-    </head>
-    <body>
-        <div class="heading-container">
-            <h1>Okay, now you have to listen very carefully you donut.<br>Text me (varuny) "I'm at the instruction page"<br>and wait for my response (I won't take long to reply, I pwomise)<br>Don't go forward until I respond and tell you to 😠<br>I'm watching you (I made this site, I really am)</h1>
-            <button class="button-outline fade-in-delayed"><a href="page5.html">varuny responded</a></button>
-        </div>
-
-    </body>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title></title>
+<style>html,body{margin:0;background:#fff;color:#000;font-family:sans-serif}body{padding:16px}</style>
+</head>
+<body>
+lol why are you here
+<script>
+// Pings a push notification (ntfy.sh) once per browser session when a real person shows up.
+// Bots are filtered out: automation flags, crawler user agents, and anything that never
+// keeps the tab visible for a few seconds or interacts with the page.
+(function () {
+  var TOPIC = "visit-9342fb4b3b907795b32a9535";
+  var KEY = "v-pinged";
+  try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+  var ua = navigator.userAgent || "";
+  if (navigator.webdriver) return;
+  if (/bot|crawl|spider|slurp|preview|headless|lighthouse|pingdom|uptime|monitor|scan|fetch|curl|wget|python|facebookexternalhit|whatsapp|telegram|discord|slack|embed/i.test(ua)) return;
+  var sent = false;
+  function send(how) {
+    if (sent || document.visibilityState !== "visible") return;
+    sent = true;
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    var device = /iphone|ipad|android|mobile/i.test(ua) ? "phone/tablet" : "computer";
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    var lines = [
+      location.host + location.pathname,
+      new Date().toLocaleString(),
+      "Device: " + device + (tz ? " (" + tz + ")" : ""),
+      "Came from: " + (document.referrer || "direct link / typed"),
+      "Signal: " + how
+    ];
+    fetch("https://ntfy.sh/", {
+      method: "POST",
+      keepalive: true,
+      body: JSON.stringify({ topic: TOPIC, title: "Someone is on " + location.host, message: lines.join("\n"), tags: ["eyes"] })
+    }).catch(function () {});
+  }
+  ["pointermove", "pointerdown", "touchstart", "scroll", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { send(ev); }, { once: true, passive: true });
+  });
+  var timer = null;
+  function arm() {
+    clearTimeout(timer);
+    if (document.visibilityState === "visible") timer = setTimeout(function () { send("stayed 4s"); }, 4000);
+  }
+  document.addEventListener("visibilitychange", arm);
+  arm();
+})();
+</script>
+</body>
 </html>
